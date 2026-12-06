@@ -11,14 +11,14 @@ interface Step {
 interface Props {
   publishedCount: number;
   steps: Step[];
-  startId: string;
+  startId?: string;
 }
 
 const { publishedCount, steps, startId } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
-<section class="note-hero" aria-labelledby="note-title">
+<section class:list={['note-hero', steps.length === 0 && 'is-solo']} aria-labelledby="note-title">
   <div class="note-hero__main">
     <div class="note-hero__intro">
       <div class="note-hero__eyebrow">
@@ -28,16 +28,18 @@ const base = import.meta.env.BASE_URL;
       <p class="note-hero__description" set:html={site.summary.replace('\n', '<br />')} />
       <p class="note-hero__version"><span aria-hidden="true"></span>{site.status}</p>
       <div class="note-hero__actions">
-        <a href={`${base}notes/${startId}/`} class="note-hero__primary">
-          开始阅读
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h16m-6-6 6 6-6 6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </a>
+        {startId && (
+          <a href={`${base}notes/${startId}/`} class="note-hero__primary">
+            开始阅读
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h16m-6-6 6 6-6 6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        )}
         <a href="#notes" class="note-hero__secondary">浏览笔记目录</a>
       </div>
       <p class="note-hero__formats">{site.formats}</p>
     </div>
 
-    <aside class="learning-route" aria-labelledby="learning-route-title">
+    {steps.length > 0 && <aside class="learning-route" aria-labelledby="learning-route-title">
       <div class="learning-route__heading">
         <h2 id="learning-route-title">{site.routeTitle}</h2>
         <p>{site.routeHint}</p>
@@ -57,7 +59,7 @@ const base = import.meta.env.BASE_URL;
         ))}
       </ol>
       <p class="learning-route__note">{site.routeFootLabel} <a href={`${base}notes/welcome/#换成你的笔记`}>{site.routeFootLink}</a></p>
-    </aside>
+    </aside>}
   </div>
 
   <div class="note-hero__footer">
@@ -90,6 +92,7 @@ const base = import.meta.env.BASE_URL;
     align-items: center;
     gap: clamp(2rem, 5vw, 4.5rem);
   }
+  .note-hero.is-solo .note-hero__main { grid-template-columns: minmax(0, 42rem); }
   .note-hero__eyebrow {
     margin-bottom: 1.6rem;
     color: var(--color-ink-muted);

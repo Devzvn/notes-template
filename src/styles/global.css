@@ -112,3 +112,81 @@ body {
 [data-theme="dark"] .chapter-num {
   opacity: 0.15;
 }
+
+.prose.prose-lg h2,
+.prose.prose-lg h3,
+.prose.prose-lg h4,
+.prose.prose-lg h5,
+.prose.prose-lg h6 {
+  scroll-margin-top: 4.75rem;
+  color: var(--color-ink);
+}
+
+.prose.prose-lg h2 {
+  margin-top: 3.25rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid color-mix(in srgb, var(--color-gold) 78%, transparent);
+  font-size: 1.7rem;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.prose.prose-lg h3 {
+  margin-top: 2.15rem;
+  margin-bottom: 0.85rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--color-gold);
+  font-size: 1.28rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.prose.prose-lg h4 {
+  margin-top: 1.7rem;
+  margin-bottom: 0.65rem;
+  color: var(--color-gold);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.prose.prose-lg h5 {
+  margin-top: 1.35rem;
+  margin-bottom: 0.45rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.prose.prose-lg h6 {
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.prose.prose-lg h2:first-child,
+.prose.prose-lg h3:first-child,
+.prose.prose-lg h4:first-child {
+  margin-top: 0;
+}
+
+[data-theme="dark"] .prose.prose-lg h2,
+[data-theme="dark"] .prose.prose-lg h3,
+[data-theme="dark"] .prose.prose-lg h5 {
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .prose.prose-lg h4 {
+  color: var(--color-gold);
+}
+
+[data-theme="dark"] .prose.prose-lg h6 {
+  color: var(--color-ink-muted);
+}

@@ -2,11 +2,16 @@
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../site';
 
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
 <header class="border-b border-gold-pale/60">
-  <nav class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+  <nav class:list={['mx-auto px-6 h-16 flex items-center justify-between', wide ? 'max-w-[96rem]' : 'max-w-5xl']}>
     <a href={base} class="flex items-center gap-3 group">
       <img src={`${base}imgs/logo.svg`} alt="" width="32" height="32" class="w-8 h-8 shrink-0" />
       <span class="font-sans font-medium text-sm text-ink-muted tracking-wide group-hover:text-gold transition-colors">{site.name}</span>

@@ -35,7 +35,7 @@ const grouped = sections
   <a class="skip-link" href="#main-content">跳到笔记内容</a>
   <Header />
   <main id="main-content" class="max-w-6xl mx-auto px-6">
-    {start && <Hero publishedCount={published.length} steps={steps} startId={start.id} />}
+    <Hero publishedCount={published.length} steps={steps} startId={start?.id} />
 
     <div id="notes" class="directory">
       <h2>{site.directoryTitle}</h2>
