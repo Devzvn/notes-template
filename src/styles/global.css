@@ -220,8 +220,10 @@ body {
 }
 
 .prose .mermaid svg {
+  display: block;
   max-width: 100%;
   height: auto;
+  margin-inline: auto;
 }
 
 .prose .run-result {
