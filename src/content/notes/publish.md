@@ -1,7 +1,7 @@
 ---
 title: 发布到 GitHub Pages
 section: 发布
-order: 3
+order: 4
 description: 推到 main 之后，Actions 会构建静态页面并发布。
 published: true
 ---

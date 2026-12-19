@@ -1,7 +1,7 @@
 ---
 title: 绑定自己的域名
 section: 发布
-order: 4
+order: 5
 description: 示例：未发布的笔记会停在目录里，显示为即将发布。
 published: false
 ---
